@@ -32,7 +32,8 @@ class ErroZabbix(RuntimeError):
 
 
 class Zabbix:
-    def __init__(self, url: str, timeout: float = 10):
+    # Vincular templates grandes num host novo pode levar dezenas de segundos.
+    def __init__(self, url: str, timeout: float = float(os.getenv("ZABBIX_TIMEOUT", "60"))):
         self.url = url
         self.timeout = timeout
         self.token: str | None = None
