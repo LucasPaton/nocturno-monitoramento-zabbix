@@ -1,0 +1,43 @@
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+jobs:
+  lint-test:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - run: pip install pytest ruff
+      - run: ruff check .
+      - run: ruff format --check .
+      - run: pytest -q
+      - run: docker compose config --quiet
+
+  ponta-a-ponta:
+    runs-on: ubuntu-latest
+    needs: lint-test
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - run: docker compose up -d --build --wait
+      - run: ./scripts/teste_ponta_a_ponta.sh
+      - name: Captura do painel do Grafana
+        run: |
+          sleep 90
+          npx -y playwright@1.49.1 install --with-deps chromium
+          npx -y playwright@1.49.1 screenshot --viewport-size=1440,960 --wait-for-timeout=10000 \
+            "http://localhost:3000/d/visao-geral?orgId=1&from=now-30m&to=now&kiosk" docs/painel-grafana.png
+      - uses: actions/upload-artifact@v4
+        with:
+          name: painel-grafana
+          path: docs/painel-grafana.png
+      - if: failure()
+        run: docker compose logs --no-color --tail=200

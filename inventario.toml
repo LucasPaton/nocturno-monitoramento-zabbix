@@ -1,0 +1,30 @@
+# Hosts monitorados. Rode `python provisionar.py` depois de editar.
+#
+# tipo:      "agente" (Zabbix agent, porta 10050) ou "snmp" (SNMPv2c, porta 161)
+# endereco:  IP ou nome DNS
+# templates: nomes exatos dos templates do Zabbix
+# ativo:     false cadastra o host desativado (sem coletar)
+
+[[hosts]]
+nome = "servidor-linux"
+grupo = "Servidores Linux"
+tipo = "agente"
+endereco = "zabbix-agent"
+templates = ["Linux by Zabbix agent"]
+
+[[hosts]]
+nome = "switch-snmp"
+grupo = "Equipamentos de rede"
+tipo = "snmp"
+endereco = "snmpd"
+templates = ["Linux by SNMP"]
+
+# Roteador MikroTik real: troque o IP, ative o SNMP no RouterOS
+# (/snmp set enabled=yes; /snmp community com acesso só do servidor Zabbix) e mude ativo para true.
+[[hosts]]
+nome = "roteador-mikrotik"
+grupo = "Equipamentos de rede"
+tipo = "snmp"
+endereco = "192.0.2.1"
+templates = ["Mikrotik by SNMP"]
+ativo = false
