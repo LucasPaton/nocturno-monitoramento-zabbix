@@ -7,7 +7,7 @@ ZBX=${ZABBIX_URL:-http://localhost:8080/api_jsonrpc.php}
 GRAFANA=${GRAFANA_URL:-http://localhost:3000}
 
 echo "1) provisionando hosts pelo inventário"
-python3 provisionar.py --esperar 300
+time python3 provisionar.py --esperar 300
 python3 provisionar.py --coletar-agora   # segunda execução: só atualiza (idempotente)
 
 rpc() {

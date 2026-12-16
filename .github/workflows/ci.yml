@@ -29,6 +29,8 @@ jobs:
           python-version: "3.12"
       - run: docker compose up -d --build --wait
       - run: ./scripts/teste_ponta_a_ponta.sh
+        env:
+          ZABBIX_TIMEOUT: "300"
       - name: Captura do painel do Grafana
         run: |
           sleep 90
@@ -39,5 +41,11 @@ jobs:
         with:
           name: painel-grafana
           path: docs/painel-grafana.png
-      - if: failure()
-        run: docker compose logs --no-color --tail=200
+      - name: Diagnóstico em caso de falha
+        if: failure()
+        run: |
+          docker compose exec -T postgres psql -U zabbix -d zabbix -c \
+            "select pid, state, wait_event_type, wait_event, now() - query_start as tempo, left(query, 150) as consulta
+             from pg_stat_activity where datname = 'zabbix' and state <> 'idle' order by query_start"
+          docker compose logs --no-color --tail=80 zabbix-web postgres
+          docker compose logs --no-color --tail=80 zabbix-server
