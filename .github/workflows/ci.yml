@@ -33,10 +33,10 @@ jobs:
           ZABBIX_TIMEOUT: "300"
       - name: Captura do painel do Grafana
         run: |
-          sleep 90
-          npx -y playwright@1.49.1 install --with-deps chromium
-          npx -y playwright@1.49.1 screenshot --viewport-size=1440,960 --wait-for-timeout=10000 \
-            "http://localhost:3000/d/visao-geral?orgId=1&from=now-30m&to=now&kiosk" docs/painel-grafana.png
+          sleep 60
+          npm install --no-save playwright@1.49.1
+          npx playwright install --with-deps chromium
+          node scripts/captura_painel.mjs docs/painel-grafana.png
       - uses: actions/upload-artifact@v4
         with:
           name: painel-grafana

@@ -7,7 +7,12 @@ ZBX=${ZABBIX_URL:-http://localhost:8080/api_jsonrpc.php}
 GRAFANA=${GRAFANA_URL:-http://localhost:3000}
 
 echo "1) provisionando hosts pelo inventário"
-time python3 provisionar.py --esperar 300
+# O provisionamento é idempotente: se uma chamada à API travar, rodar de novo é seguro.
+for tentativa in 1 2 3; do
+  python3 provisionar.py --esperar 300 && break
+  [ "$tentativa" = 3 ] && exit 1
+  echo "   tentativa $tentativa falhou, repetindo"
+done
 python3 provisionar.py --coletar-agora   # segunda execução: só atualiza (idempotente)
 
 rpc() {
