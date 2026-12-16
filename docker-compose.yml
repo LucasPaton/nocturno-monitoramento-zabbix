@@ -30,11 +30,18 @@ services:
       ZBX_CACHEUPDATEFREQUENCY: 10
     ports:
       - "10051:10051"
+    # Só fica saudável depois de criar o banco e abrir a porta: antes disso a API trava.
+    healthcheck:
+      test: ["CMD", "bash", "-c", "</dev/tcp/127.0.0.1/10051"]
+      interval: 5s
+      timeout: 3s
+      retries: 60
+      start_period: 30s
 
   zabbix-web:
     image: zabbix/zabbix-web-nginx-pgsql:ubuntu-7.0.32
     depends_on:
-      postgres:
+      zabbix-server:
         condition: service_healthy
     environment:
       <<: *zabbix-db
