@@ -11,6 +11,8 @@ grupo = "Servidores Linux"
 tipo = "agente"
 endereco = "zabbix-agent"
 templates = ["Linux by Zabbix agent"]
+# Em container, arquivos montados pelo Docker (/etc/hosts etc.) aparecem como discos: ignorar.
+macros = { "{$VFS.FS.FSNAME.NOT_MATCHES}" = "^(/dev|/sys|/run|/proc|/etc|.+/shm$)" }
 
 [[hosts]]
 nome = "switch-snmp"

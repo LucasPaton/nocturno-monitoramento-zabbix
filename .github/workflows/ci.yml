@@ -33,7 +33,9 @@ jobs:
           ZABBIX_TIMEOUT: "300"
       - name: Captura do painel do Grafana
         run: |
-          sleep 60
+          # Segunda rodada de coleta: pega os itens criados pela descoberta (interfaces, discos).
+          python3 provisionar.py --coletar-agora && sleep 60
+          python3 provisionar.py --coletar-agora && sleep 60
           npm install --no-save playwright
           npx playwright install --with-deps chromium
           node scripts/captura_painel.mjs docs/painel-grafana.png
