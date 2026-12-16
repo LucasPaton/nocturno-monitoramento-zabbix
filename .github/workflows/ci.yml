@@ -34,10 +34,11 @@ jobs:
       - name: Captura do painel do Grafana
         run: |
           sleep 60
-          npm install --no-save playwright@1.49.1
+          npm install --no-save playwright
           npx playwright install --with-deps chromium
           node scripts/captura_painel.mjs docs/painel-grafana.png
       - uses: actions/upload-artifact@v4
+        if: always()
         with:
           name: painel-grafana
           path: docs/painel-grafana.png

@@ -10,7 +10,12 @@ pagina.on("console", (m) => m.type() === "error" && console.log("console:", m.te
 pagina.on("requestfailed", (r) => console.log("falhou:", r.url(), r.failure()?.errorText));
 
 await pagina.goto(url, { waitUntil: "domcontentloaded", timeout: 120_000 });
-await pagina.waitForSelector(".react-grid-layout", { timeout: 120_000 });
+try {
+  await pagina.waitForSelector(".react-grid-layout", { timeout: 120_000 });
+} catch (erro) {
+  await pagina.screenshot({ path: saida }); // guarda o que apareceu, para diagnóstico
+  throw erro;
+}
 await pagina.waitForTimeout(10_000); // o Grafana mantém conexões abertas, então espera fixa para as consultas voltarem
 await pagina.screenshot({ path: saida });
 await navegador.close();
