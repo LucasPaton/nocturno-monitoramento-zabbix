@@ -9,9 +9,9 @@ const pagina = await navegador.newPage({ viewport: { width: 1440, height: 960 } 
 pagina.on("console", (m) => m.type() === "error" && console.log("console:", m.text()));
 pagina.on("requestfailed", (r) => console.log("falhou:", r.url(), r.failure()?.errorText));
 
-await pagina.goto(url, { waitUntil: "networkidle", timeout: 120_000 });
+await pagina.goto(url, { waitUntil: "domcontentloaded", timeout: 120_000 });
 await pagina.waitForSelector(".react-grid-layout", { timeout: 120_000 });
-await pagina.waitForTimeout(8_000); // tempo para as consultas dos painéis voltarem
+await pagina.waitForTimeout(10_000); // o Grafana mantém conexões abertas, então espera fixa para as consultas voltarem
 await pagina.screenshot({ path: saida });
 await navegador.close();
 console.log("captura salva em", saida);
