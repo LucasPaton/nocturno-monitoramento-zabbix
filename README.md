@@ -1,6 +1,8 @@
-# Monitoramento de rede com Zabbix e Grafana
+# NOCturno
 
-[![CI](https://github.com/LucasPaton/monitoramento-zabbix-grafana/actions/workflows/ci.yml/badge.svg)](https://github.com/LucasPaton/monitoramento-zabbix-grafana/actions/workflows/ci.yml)
+**Monitoramento de rede estilo NOC com Zabbix e Grafana**: a rede vigiada dia e noite.
+
+[![CI](https://github.com/LucasPaton/nocturno-monitoramento-zabbix/actions/workflows/ci.yml/badge.svg)](https://github.com/LucasPaton/nocturno-monitoramento-zabbix/actions/workflows/ci.yml)
 ![Zabbix](https://img.shields.io/badge/Zabbix-7.0%20LTS-D40000?logo=zabbix&logoColor=white)
 ![Grafana](https://img.shields.io/badge/Grafana-11.6-F46800?logo=grafana&logoColor=white)
 ![PostgreSQL](https://img.shields.io/badge/PostgreSQL-16-4169E1?logo=postgresql&logoColor=white)
@@ -51,8 +53,8 @@ flowchart LR
 Requisitos: Docker com Docker Compose e Python 3.12.
 
 ```bash
-git clone https://github.com/LucasPaton/monitoramento-zabbix-grafana.git
-cd monitoramento-zabbix-grafana
+git clone https://github.com/LucasPaton/nocturno-monitoramento-zabbix.git
+cd nocturno-monitoramento-zabbix
 docker compose up -d --build --wait
 python provisionar.py --esperar 300 --coletar-agora
 ```

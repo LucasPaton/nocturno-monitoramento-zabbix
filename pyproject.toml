@@ -1,5 +1,5 @@
 [project]
-name = "monitoramento-zabbix-grafana"
+name = "nocturno-monitoramento-zabbix"
 version = "1.0.0"
 requires-python = ">=3.12"
 
