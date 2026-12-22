@@ -74,7 +74,6 @@ services:
       # Visitante pode ver os painéis sem login (útil em TV de NOC). Desligue fora do laboratório.
       GF_AUTH_ANONYMOUS_ENABLED: ${GRAFANA_ANONIMO:-true}
       GF_AUTH_ANONYMOUS_ORG_ROLE: Viewer
-      GF_USERS_DEFAULT_LANGUAGE: pt-BR
       GF_DASHBOARDS_DEFAULT_HOME_DASHBOARD_PATH: /var/lib/grafana/dashboards/visao-geral.json
     volumes:
       - ./grafana/provisioning:/etc/grafana/provisioning:ro

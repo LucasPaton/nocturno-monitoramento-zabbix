@@ -24,7 +24,7 @@ Ambiente de monitoramento no estilo de um NOC:
 - os hosts saem de um **inventário versionado** (`inventario.toml`) e são cadastrados
   pela **API do Zabbix**, sem clicar na interface;
 - o **Grafana** já sobe com a fonte de dados do Zabbix e um painel de visão geral
-  (problemas ativos, CPU, memória, tráfego e carga), com a interface em português.
+  (problemas ativos, CPU, memória, tráfego e carga), com títulos, severidades e legendas em português.
 
 O laboratório traz um servidor Linux (agente 2 do Zabbix) e um equipamento SNMP
 (net-snmp). Um roteador **MikroTik** real entra do mesmo jeito: basta o IP e o SNMP
@@ -124,7 +124,7 @@ O mesmo vale para qualquer equipamento SNMP: muda só o template.
 
 - Limitação conhecida: os cabeçalhos da tabela de problemas (Host, Severity, Problem, Age, Time) são fixos em
   inglês no plugin do Zabbix para o Grafana, e os nomes de itens e alertas vêm em inglês dos templates oficiais.
-  O painel traduz as severidades, as legendas e a interface do Grafana.
+  O painel traduz os títulos, as severidades e as legendas.
 - Alertas do Zabbix no Telegram.
 - Mapa da rede no Zabbix gerado a partir do inventário.
 
