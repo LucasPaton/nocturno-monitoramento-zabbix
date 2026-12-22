@@ -30,3 +30,14 @@ tipo = "snmp"
 endereco = "192.0.2.1"
 templates = ["Mikrotik by SNMP"]
 ativo = false
+
+# Host que já vem na imagem do Zabbix. Ele procura um agente em 127.0.0.1, que não existe
+# dentro do container do servidor; fica desativado para não gerar o alerta falso
+# "Zabbix agent is not available" (o servidor-linux acima já cobre o agente).
+[[hosts]]
+nome = "Zabbix server"
+grupo = "Zabbix servers"
+tipo = "agente"
+endereco = "127.0.0.1"
+templates = ["Linux by Zabbix agent", "Zabbix server health"]
+ativo = false

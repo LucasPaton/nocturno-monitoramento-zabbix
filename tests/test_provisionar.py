@@ -56,7 +56,12 @@ def _host(**extra):
 
 def test_inventario_do_repositorio_e_valido():
     hosts = p.carregar_inventario(RAIZ / "inventario.toml")
-    assert {h.nome for h in hosts} == {"servidor-linux", "switch-snmp", "roteador-mikrotik"}
+    assert {h.nome for h in hosts} == {
+        "servidor-linux",
+        "switch-snmp",
+        "roteador-mikrotik",
+        "Zabbix server",
+    }
 
 
 def test_inventario_rejeita_repetidos(tmp_path):
