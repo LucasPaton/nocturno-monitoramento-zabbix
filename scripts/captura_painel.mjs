@@ -5,7 +5,7 @@ const url = "http://localhost:3000/d/visao-geral?orgId=1&from=now-15m&to=now&kio
 const saida = process.argv[2] ?? "docs/painel-grafana.png";
 
 const navegador = await chromium.launch();
-const pagina = await navegador.newPage({ viewport: { width: 1440, height: 960 } });
+const pagina = await navegador.newPage({ viewport: { width: 1440, height: 960 }, locale: "pt-BR" });
 pagina.on("console", (m) => m.type() === "error" && console.log("console:", m.text()));
 pagina.on("requestfailed", (r) => console.log("falhou:", r.url(), r.failure()?.errorText));
 
