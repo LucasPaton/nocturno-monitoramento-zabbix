@@ -10,7 +10,7 @@
   "schemaVersion": 39,
   "version": 1,
   "time": {
-    "from": "now-1h",
+    "from": "now-15m",
     "to": "now"
   },
   "templating": {
@@ -32,7 +32,7 @@
         "x": 0,
         "y": 0,
         "w": 24,
-        "h": 7
+        "h": 6
       },
       "targets": [
         {
@@ -82,11 +82,57 @@
         }
       ],
       "options": {
+        "layout": "table",
+        "fontSize": "100%",
+        "pageSize": 5,
         "hostField": true,
-        "statusField": true,
         "severityField": true,
+        "statusField": false,
+        "statusIcon": false,
+        "ackField": false,
+        "showTags": false,
         "ageField": true,
-        "descriptionField": true
+        "descriptionField": true,
+        "highlightBackground": false,
+        "highlightNewEvents": false,
+        "triggerSeverity": [
+          {
+            "priority": 0,
+            "severity": "Não classificada",
+            "color": "#475569",
+            "show": true
+          },
+          {
+            "priority": 1,
+            "severity": "Informação",
+            "color": "#0369A1",
+            "show": true
+          },
+          {
+            "priority": 2,
+            "severity": "Atenção",
+            "color": "#B45309",
+            "show": true
+          },
+          {
+            "priority": 3,
+            "severity": "Média",
+            "color": "#C2410C",
+            "show": true
+          },
+          {
+            "priority": 4,
+            "severity": "Alta",
+            "color": "#B91C1C",
+            "show": true
+          },
+          {
+            "priority": 5,
+            "severity": "Desastre",
+            "color": "#7F1D1D",
+            "show": true
+          }
+        ]
       }
     },
     {
@@ -138,11 +184,46 @@
         "defaults": {
           "unit": "percent",
           "custom": {
-            "fillOpacity": 10,
-            "lineWidth": 2
+            "fillOpacity": 18,
+            "lineWidth": 2,
+            "gradientMode": "opacity",
+            "lineInterpolation": "smooth",
+            "showPoints": "never",
+            "spanNulls": true
           }
         },
-        "overrides": []
+        "overrides": [
+          {
+            "matcher": {
+              "id": "byRegexp",
+              "options": "^servidor-linux.*"
+            },
+            "properties": [
+              {
+                "id": "color",
+                "value": {
+                  "mode": "fixed",
+                  "fixedColor": "#38BDF8"
+                }
+              }
+            ]
+          },
+          {
+            "matcher": {
+              "id": "byRegexp",
+              "options": "^switch-snmp.*"
+            },
+            "properties": [
+              {
+                "id": "color",
+                "value": {
+                  "mode": "fixed",
+                  "fixedColor": "#CBD5E1"
+                }
+              }
+            ]
+          }
+        ]
       },
       "options": {
         "legend": {
@@ -150,9 +231,19 @@
           "placement": "bottom"
         },
         "tooltip": {
-          "mode": "multi"
+          "mode": "multi",
+          "sort": "desc"
         }
-      }
+      },
+      "transformations": [
+        {
+          "id": "renameByRegex",
+          "options": {
+            "regex": "^(.+): CPU utilization$",
+            "renamePattern": "$1"
+          }
+        }
+      ]
     },
     {
       "id": 3,
@@ -203,11 +294,46 @@
         "defaults": {
           "unit": "percent",
           "custom": {
-            "fillOpacity": 10,
-            "lineWidth": 2
+            "fillOpacity": 18,
+            "lineWidth": 2,
+            "gradientMode": "opacity",
+            "lineInterpolation": "smooth",
+            "showPoints": "never",
+            "spanNulls": true
           }
         },
-        "overrides": []
+        "overrides": [
+          {
+            "matcher": {
+              "id": "byRegexp",
+              "options": "^servidor-linux.*"
+            },
+            "properties": [
+              {
+                "id": "color",
+                "value": {
+                  "mode": "fixed",
+                  "fixedColor": "#38BDF8"
+                }
+              }
+            ]
+          },
+          {
+            "matcher": {
+              "id": "byRegexp",
+              "options": "^switch-snmp.*"
+            },
+            "properties": [
+              {
+                "id": "color",
+                "value": {
+                  "mode": "fixed",
+                  "fixedColor": "#CBD5E1"
+                }
+              }
+            ]
+          }
+        ]
       },
       "options": {
         "legend": {
@@ -215,9 +341,19 @@
           "placement": "bottom"
         },
         "tooltip": {
-          "mode": "multi"
+          "mode": "multi",
+          "sort": "desc"
         }
-      }
+      },
+      "transformations": [
+        {
+          "id": "renameByRegex",
+          "options": {
+            "regex": "^(.+): Memory utilization$",
+            "renamePattern": "$1"
+          }
+        }
+      ]
     },
     {
       "id": 4,
@@ -268,11 +404,68 @@
         "defaults": {
           "unit": "bps",
           "custom": {
-            "fillOpacity": 10,
-            "lineWidth": 2
+            "fillOpacity": 18,
+            "lineWidth": 2,
+            "gradientMode": "opacity",
+            "lineInterpolation": "smooth",
+            "showPoints": "never",
+            "spanNulls": true
           }
         },
-        "overrides": []
+        "overrides": [
+          {
+            "matcher": {
+              "id": "byRegexp",
+              "options": "^servidor-linux.*"
+            },
+            "properties": [
+              {
+                "id": "color",
+                "value": {
+                  "mode": "fixed",
+                  "fixedColor": "#38BDF8"
+                }
+              }
+            ]
+          },
+          {
+            "matcher": {
+              "id": "byRegexp",
+              "options": "^switch-snmp.*"
+            },
+            "properties": [
+              {
+                "id": "color",
+                "value": {
+                  "mode": "fixed",
+                  "fixedColor": "#CBD5E1"
+                }
+              }
+            ]
+          },
+          {
+            "matcher": {
+              "id": "byRegexp",
+              "options": ".*enviado$"
+            },
+            "properties": [
+              {
+                "id": "custom.lineStyle",
+                "value": {
+                  "fill": "dash",
+                  "dash": [
+                    8,
+                    6
+                  ]
+                }
+              },
+              {
+                "id": "custom.fillOpacity",
+                "value": 0
+              }
+            ]
+          }
+        ]
       },
       "options": {
         "legend": {
@@ -280,9 +473,26 @@
           "placement": "bottom"
         },
         "tooltip": {
-          "mode": "multi"
+          "mode": "multi",
+          "sort": "desc"
         }
-      }
+      },
+      "transformations": [
+        {
+          "id": "renameByRegex",
+          "options": {
+            "regex": "^(\\S+): Interface (\\w+)(?:\\(\\))?: Bits received$",
+            "renamePattern": "$1 · $2 recebido"
+          }
+        },
+        {
+          "id": "renameByRegex",
+          "options": {
+            "regex": "^(\\S+): Interface (\\w+)(?:\\(\\))?: Bits sent$",
+            "renamePattern": "$1 · $2 enviado"
+          }
+        }
+      ]
     },
     {
       "id": 5,
@@ -333,11 +543,46 @@
         "defaults": {
           "unit": "short",
           "custom": {
-            "fillOpacity": 10,
-            "lineWidth": 2
+            "fillOpacity": 18,
+            "lineWidth": 2,
+            "gradientMode": "opacity",
+            "lineInterpolation": "smooth",
+            "showPoints": "never",
+            "spanNulls": true
           }
         },
-        "overrides": []
+        "overrides": [
+          {
+            "matcher": {
+              "id": "byRegexp",
+              "options": "^servidor-linux.*"
+            },
+            "properties": [
+              {
+                "id": "color",
+                "value": {
+                  "mode": "fixed",
+                  "fixedColor": "#38BDF8"
+                }
+              }
+            ]
+          },
+          {
+            "matcher": {
+              "id": "byRegexp",
+              "options": "^switch-snmp.*"
+            },
+            "properties": [
+              {
+                "id": "color",
+                "value": {
+                  "mode": "fixed",
+                  "fixedColor": "#CBD5E1"
+                }
+              }
+            ]
+          }
+        ]
       },
       "options": {
         "legend": {
@@ -345,9 +590,19 @@
           "placement": "bottom"
         },
         "tooltip": {
-          "mode": "multi"
+          "mode": "multi",
+          "sort": "desc"
         }
-      }
+      },
+      "transformations": [
+        {
+          "id": "renameByRegex",
+          "options": {
+            "regex": "^(.+): Load average.*$",
+            "renamePattern": "$1"
+          }
+        }
+      ]
     }
   ]
 }

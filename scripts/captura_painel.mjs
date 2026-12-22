@@ -1,7 +1,7 @@
 // Tira a captura do painel do Grafana para o README. Uso: node scripts/captura_painel.mjs saida.png
 import { chromium } from "playwright";
 
-const url = "http://localhost:3000/d/visao-geral?orgId=1&from=now-30m&to=now&kiosk";
+const url = "http://localhost:3000/d/visao-geral?orgId=1&from=now-15m&to=now&kiosk";
 const saida = process.argv[2] ?? "docs/painel-grafana.png";
 
 const navegador = await chromium.launch();

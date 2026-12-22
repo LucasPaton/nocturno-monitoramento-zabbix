@@ -1,26 +1,43 @@
-# NOCturno
+<p align="center"><img src="docs/banner.svg" width="100%" alt="NOCturno: rede vigiada dia e noite com Zabbix e Grafana"></p>
 
-**Monitoramento de rede estilo NOC com Zabbix e Grafana**: a rede vigiada dia e noite.
+<p align="center">
+  <a href="https://github.com/LucasPaton/nocturno-monitoramento-zabbix/actions/workflows/ci.yml"><img src="https://github.com/LucasPaton/nocturno-monitoramento-zabbix/actions/workflows/ci.yml/badge.svg" alt="CI"></a>
+  <img src="https://img.shields.io/badge/Zabbix%207.0%20LTS-0B1220?style=flat-square&logo=zabbix&logoColor=38BDF8" alt="Zabbix 7.0 LTS">
+  <img src="https://img.shields.io/badge/Grafana%2011.6-0B1220?style=flat-square&logo=grafana&logoColor=38BDF8" alt="Grafana 11.6">
+  <img src="https://img.shields.io/badge/PostgreSQL%2016-0B1220?style=flat-square&logo=postgresql&logoColor=38BDF8" alt="PostgreSQL 16">
+  <img src="https://img.shields.io/badge/Docker%20Compose-0B1220?style=flat-square&logo=docker&logoColor=38BDF8" alt="Docker Compose">
+</p>
 
-[![CI](https://github.com/LucasPaton/nocturno-monitoramento-zabbix/actions/workflows/ci.yml/badge.svg)](https://github.com/LucasPaton/nocturno-monitoramento-zabbix/actions/workflows/ci.yml)
-![Zabbix](https://img.shields.io/badge/Zabbix-7.0%20LTS-D40000?logo=zabbix&logoColor=white)
-![Grafana](https://img.shields.io/badge/Grafana-11.6-F46800?logo=grafana&logoColor=white)
-![PostgreSQL](https://img.shields.io/badge/PostgreSQL-16-4169E1?logo=postgresql&logoColor=white)
-![Docker](https://img.shields.io/badge/Docker-Compose-2496ED?logo=docker&logoColor=white)
+**Um NOC de laboratório que sobe com um comando e já sabe o que vigiar.**
+Os hosts saem de um inventário versionado e entram no Zabbix pela API; servidores são coletados pelo agente e
+equipamentos de rede por SNMP. O Grafana nasce com a fonte de dados e o painel de visão geral prontos.
 
-Ambiente de monitoramento no estilo de um NOC, que sobe com um comando:
+**[Arquitetura](#arquitetura) · [Como rodar](#como-rodar) · [Monitorando um MikroTik](#monitorando-um-mikrotik) · [Testes e CI](#testes-e-ci)**
+
+![Painel de visão geral no Grafana: problemas ativos, CPU, memória, tráfego e carga](docs/painel-grafana.png)
+
+## Visão geral
+
+Ambiente de monitoramento no estilo de um NOC:
 
 - **Zabbix 7.0 LTS** coleta servidores pelo agente e equipamentos de rede por **SNMP**;
 - os hosts saem de um **inventário versionado** (`inventario.toml`) e são cadastrados
   pela **API do Zabbix**, sem clicar na interface;
 - o **Grafana** já sobe com a fonte de dados do Zabbix e um painel de visão geral
-  (problemas ativos, CPU, memória, tráfego e carga).
+  (problemas ativos, CPU, memória, tráfego e carga), com a interface em português.
 
 O laboratório traz um servidor Linux (agente 2 do Zabbix) e um equipamento SNMP
 (net-snmp). Um roteador **MikroTik** real entra do mesmo jeito: basta o IP e o SNMP
 ativado no RouterOS.
 
-![Painel no Grafana](docs/painel-grafana.png)
+## O que o projeto demonstra
+
+- Monitoramento por agente e por SNMPv2c no mesmo servidor Zabbix.
+- Inventário como código: cadastro idempotente de hosts pela API JSON-RPC, só com biblioteca padrão.
+- Grafana provisionado por arquivo: plugin, fonte de dados e painel versionados no Git.
+- Painel pensado para NOC: severidades em português com cores de contraste AA, legendas por host e
+  tráfego recebido e enviado diferenciados por traço.
+- Teste ponta a ponta no CI com o ambiente inteiro em Docker Compose, coletando dados reais.
 
 ## Arquitetura
 
@@ -69,7 +86,7 @@ Para conferir tudo de uma vez: `./scripts/teste_ponta_a_ponta.sh`.
 > As senhas acima são as padrão do laboratório. Fora dele, copie `.env.example` para `.env`,
 > troque todas e desligue o acesso anônimo do Grafana (`GRAFANA_ANONIMO=false`).
 
-## Monitorando um MikroTik
+### Monitorando um MikroTik
 
 1. No RouterOS, ative o SNMP com acesso só a partir do servidor Zabbix:
 
@@ -83,7 +100,16 @@ Para conferir tudo de uma vez: `./scripts/teste_ponta_a_ponta.sh`.
 
 O mesmo vale para qualquer equipamento SNMP: muda só o template.
 
-## Decisões
+## Testes e CI
+
+- `pytest`: leitura e validação do inventário, montagem das interfaces (IP ou DNS, agente
+  ou SNMP), idempotência (criar e depois só atualizar) e sugestão de templates parecidos,
+  com uma API do Zabbix simulada em memória.
+- CI no GitHub Actions: lint (ruff), testes e um job que sobe o ambiente completo com
+  Docker Compose, provisiona os hosts, espera dados reais do agente e do SNMP, confere a
+  conexão do Grafana com o Zabbix e tira a captura do painel.
+
+## Decisões técnicas
 
 - **Inventário como código.** Os hosts ficam num arquivo revisável no Git, e o script pode
   rodar quantas vezes for preciso: cria o que falta e atualiza o que mudou.
@@ -94,16 +120,14 @@ O mesmo vale para qualquer equipamento SNMP: muda só o template.
 - **Coleta imediata.** `--coletar-agora` pede a primeira coleta dos itens e das regras de
   descoberta, sem esperar o intervalo dos templates (útil ao cadastrar um host novo).
 
-## Testes
+## Limitações e próximos passos
 
-- `pytest`: leitura e validação do inventário, montagem das interfaces (IP ou DNS, agente
-  ou SNMP), idempotência (criar e depois só atualizar) e sugestão de templates parecidos,
-  com uma API do Zabbix simulada em memória.
-- CI no GitHub Actions: lint (ruff), testes e um job que sobe o ambiente completo com
-  Docker Compose, provisiona os hosts, espera dados reais do agente e do SNMP, confere a
-  conexão do Grafana com o Zabbix e tira a captura do painel.
-
-## Próximos passos
-
+- Limitação conhecida: os cabeçalhos da tabela de problemas (Host, Severity, Problem, Age, Time) são fixos em
+  inglês no plugin do Zabbix para o Grafana, e os nomes de itens e alertas vêm em inglês dos templates oficiais.
+  O painel traduz as severidades, as legendas e a interface do Grafana.
 - Alertas do Zabbix no Telegram.
 - Mapa da rede no Zabbix gerado a partir do inventário.
+
+## Autor
+
+Lucas Paton · [LinkedIn](https://www.linkedin.com/in/lucas-paton-120620268) · [GitHub](https://github.com/LucasPaton)

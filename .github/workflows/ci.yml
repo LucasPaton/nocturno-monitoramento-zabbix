@@ -36,6 +36,8 @@ jobs:
           # Segunda rodada de coleta: pega os itens criados pela descoberta (interfaces, discos).
           python3 provisionar.py --coletar-agora && sleep 60
           python3 provisionar.py --coletar-agora && sleep 60
+          # Mais alguns minutos de coleta para os gráficos da janela de 15 minutos não ficarem vazios.
+          sleep 420
           npm install --no-save playwright
           npx playwright install --with-deps chromium
           node scripts/captura_painel.mjs docs/painel-grafana.png
