@@ -81,7 +81,7 @@ python provisionar.py --esperar 300 --coletar-agora
 | Zabbix | <http://localhost:8080> | `Admin` / `zabbix` |
 | Grafana | <http://localhost:3000> | `admin` / `admin` (painéis também visíveis sem login) |
 
-Para conferir tudo de uma vez: `./scripts/teste_ponta_a_ponta.sh`.
+Para conferir tudo de uma vez: `./scripts/teste_ponta_a_ponta.sh` (no Windows: `.\scripts\teste_ponta_a_ponta.ps1`).
 
 > As senhas acima são as padrão do laboratório. Fora dele, copie `.env.example` para `.env`,
 > troque todas e desligue o acesso anônimo do Grafana (`GRAFANA_ANONIMO=false`).
